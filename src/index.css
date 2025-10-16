@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 覆盖所有可能的背景色，确保完全透明 */
+*:not(button):not(.semi-button):not(.semi-button-primary):not(.semi-button-danger):not(.semi-button-solid):not(.semi-button-solid-danger) {
+  background-color: transparent !important;
+}
+
+html {
+  background-color: transparent !important;
+}
+
+body {
+  background-color: transparent !important;
+}
+
+#root {
+  background-color: transparent !important;
+}
+
+/* 确保按钮显示为警告色 */
+button, .semi-button, .semi-button-danger, .semi-button-solid-danger {
+  background-color: #ff4d4f !important;
+  color: white !important;
+}
+
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -9,7 +32,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background-color: transparent;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -32,6 +55,7 @@ body {
   place-items: center;
   width: 100vw;
   min-height: 100vh;
+  background-color: transparent;
 }
 
 h1 {

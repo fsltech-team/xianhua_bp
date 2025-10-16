@@ -83,7 +83,7 @@ function App() {
   }, [data, connection])
 
   return (
-    <div className="relative w-screen min-w-[720px] aspect-video text-4xl font-bold xl:text-6xl bg-gray-100 flex">
+    <div className="relative w-screen min-w-[720px] aspect-video text-4xl font-bold xl:text-6xl flex">
       <div className='absolute top-0 w-full flex justify-center items-center text-red-500 my-4 xl:my-12'>{searchParams.A}</div>
       <div className='absolute bottom-0 w-full flex justify-center items-center text-blue-500 my-4 xl:my-12'>{searchParams.B}</div>
       <div className="absolute w-full top-0">
@@ -95,14 +95,14 @@ function App() {
             description="本页面为控制页面"
           />}
       </div>
-      <div className="grid grid-cols-8 gap-4 xl:gap-8 h-3/5 my-auto mx-6 xl:mx-12 font-medium">
+      <div className="grid grid-cols-4 gap-4 xl:gap-8 h-3/5 my-auto font-medium">
         {imgData.map((item, index) => (
           //通用显示
           <div key={index}
             className={`transition relative flex w-full
               ${(data[index].state == 1) ? "translate-y-[-12%]" : (data[index].state == -1) ? "translate-y-[12%]" : ""}`
             }>
-            <div className={`transition absolute w-full h-full overflow-hidden rounded-lg text-white text-xl xl:text-5xl
+            <div className={`transition absolute w-full h-full text-white text-xl xl:text-5xl
               ${(data[index].state == 1 && data[index].opponent != 0) ? "translate-y-[12%]" : (data[index].state == -1 && data[index].opponent != 0) ? "translate-y-[-12%]" : ""}`}>
               <div className='w-full h-1/2 bg-red-500 relative flex'>
                 <div className={`transition absolute top-0 w-full flex justify-center items-center my-1 xl:my-3 ${data[index].opponent == 1 ? "opacity-0" : "opacity-100"}`}><LuSwords /></div>
@@ -112,46 +112,19 @@ function App() {
                 <div className={`transition absolute bottom-0 w-full flex justify-center items-center my-1 xl:my-3 ${data[index].opponent == 1 ? "opacity-0" : "opacity-100"}`}><LuSwords /></div>
                 <div className={`transition absolute bottom-0 w-full flex justify-center items-center my-1 xl:my-3 ${data[index].opponent == -1 ? "opacity-0" : "opacity-100"}`}><FaShieldAlt /></div></div>
             </div>
-            <div className='w-full h-full overflow-hidden relative flex rounded-lg shadow-lg shadow-black/60'>
-              <img className='h-full object-cover w-full' src={item.img} alt={item.name} />
-              <span className='absolute bottom-2 text-white text-xs xl:text-2xl w-full drop-shadow-lg'>{item.name}</span>
+            <div className={`w-full h-full relative flex transition-all duration-500 ${data[index].state == -2 ? "filter grayscale" : ""}`}>
+              <img className='h-full object-contain w-full shadow-lg shadow-black/60' src={item.img} alt={item.name} />
               <div className='absolute flex justify-center items-center w-full h-full text-center text-white text-5xl'>{data[index].order ? data[index].order : ""}</div>
-              {/*被ban时显示*/}
-              <div className={`transition absolute top-0 left-0 w-full h-full ${data[index].state == -2 ? "opacity-100" : "opacity-0"} bg-black/50`}></div>
               {/*仅限控制端*/}
               {hash.current ?
                 <></>
                 :
-                <div className='absolute top-0 left-0 w-full h-full grid grid-rows-6 gap-2 py-2 px-1'>
-                  <Button theme='solid' disabled={data[index].state == -2} onClick={() => {
-                    const newData = [...data];
-                    newData[index] = { ...data[index], state: data[index].state == 1 ? 0 : 1 };
-                    setData(newData);
-                  }}>{data[index].state == 1 ? "撤销" : "A选"}</Button>
-
+                <div className='absolute top-0 left-0 w-full h-full flex items-center justify-center py-2 px-1'>
                   <Button theme='solid' type="danger" onClick={() => {
                     const newData = [...data];
                     newData[index] = { ...data[index], state: data[index].state == -2 ? 0 : -2 };
                     setData(newData);
                   }}>{data[index].state == -2 ? "撤销" : "禁用"}</Button>
-
-                  <Button theme='solid' disabled={data[index].state == -2} onClick={() => {
-                    const newData = [...data];
-                    newData[index] = { ...data[index], state: data[index].state == -1 ? 0 : - 1 };
-                    setData(newData);
-                  }}>{data[index].state == -1 ? "撤销" : "B选"}</Button>
-
-                  <Button theme='solid' type='secondary' disabled={!(data[index].state == -1 || data[index].state == 1)} onClick={() => {
-                    const newData = [...data];
-                    newData[index] = { ...data[index], opponent: data[index].opponent == -1 ? 0 : - 1 };
-                    setData(newData);
-                  }}>{data[index].opponent == -1 ? "撤销" : "对攻"}</Button>
-
-                  <Button theme='solid' type='secondary' disabled={!(data[index].state == -1 || data[index].state == 1)} onClick={() => {
-                    const newData = [...data];
-                    newData[index] = { ...data[index], opponent: data[index].opponent == 1 ? 0 : 1 };
-                    setData(newData);
-                  }}>{data[index].opponent == 1 ? "撤销" : "对守"}</Button>
                 </div>}
             </div>
           </div>
